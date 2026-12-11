@@ -56,9 +56,9 @@ def busqueda_precio(herramientas,bodega,p_min,p_max):
         print(herramientas,bodega)
 
 
-def buscar_codigo(bodega,codigo):
+def buscar_codigo(diccionario,codigo):
     codigo=input("ingrese el codigo a buscar: ")
-    if codigo in bodega:
+    if codigo in diccionario:
         return True
     else:
         return False
@@ -66,6 +66,58 @@ def buscar_codigo(bodega,codigo):
 def actualizar_precio(bodega,codigo,nuevo_precio):
     buscar_codigo()
     if codigo == True:
-        print("precio actualizado")
-        return True
+        try:
+            nuevo_precio=int(input("ingrese nuevo nuevo precio: "))
+            if nuevo_precio <=0:
+                print("el nuevo precio debe de ser mayor a 0")
+            else:
+                print("nuevo precio registrado")
+        except ValueError:
+            print("debe de ingresar un valor entero.")
     
+    elif codigo not in bodega:
+        print("el codigo no existe")
+
+def agregar_herramienta():
+    codigo=input("ingrese el codgio de la nueva herramienta: ").strip
+    nombre=input("ingrese el nombre de la nueva herramienta: ").strip
+    categoria=input("ingrese la categoria de la nueva herramienta: ").strip
+    sub_categoria=input("ingrese la subcategoria de la nueva herramienta: ").strip
+    marca=input("ingrese la marca de la nueva herramienta: ").strip
+    pais=input("ingrese el pais de origen de la nueva herramienta: ").strip
+    es_electrica=input("indique si es electrica o no (s/n): ")
+    precio=int(input("indique el precio: "))
+    unidades=int(input("indique las unidades: "))
+
+
+
+
+def eliminar_herramienta(herramienta,bodega,codigo):
+    buscar_codigo(codigo)
+
+    if codigo in herramienta:
+        herramienta.pop(herramienta,bodega)
+        print("herramienta eliminada")
+    elif codigo not in herramienta:
+        print("la herramienta no existe")
+
+while True:
+    try:
+        Mostrar_menu()
+        opc=leer_opc()
+
+        if opc==1:
+            unidades_categoria()
+        elif opc==2:
+            busqueda_precio()
+        elif opc==3:
+            actualizar_precio()
+        elif opc==4:
+            agregar_herramienta()
+        elif opc==5:
+            eliminar_herramienta()
+        elif opc==6:
+            print("saliendo del programa")
+            break
+    except ValueError:
+        print("debe de ingresar un valor entero")
